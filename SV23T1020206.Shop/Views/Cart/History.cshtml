@@ -1,0 +1,153 @@
+﻿@model IEnumerable<SV23T1020206.Models.Sales.OrderDetailViewHistory>
+@using SV23T1020206.Models.Sales
+@{
+    ViewData["Title"] = "Lịch sử mua hàng";
+}
+
+<div class="container mt-5 mb-5">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="fw-bold text-dark"><i class="fa fa-box-open text-primary me-2"></i>ĐƠN HÀNG CỦA TÔI</h2>
+        <a href="~/Product" class="btn btn-outline-primary rounded-pill btn-sm">
+            <i class="fa fa-shopping-cart me-1"></i> Tiếp tục mua sắm
+        </a>
+    </div>
+
+    @* Thông báo *@
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert alert-success border-0 shadow-sm rounded-4 mb-4">
+            <i class="fa fa-check-circle me-2"></i> @TempData["SuccessMessage"]
+        </div>
+    }
+
+    @if (Model != null && Model.Any())
+    {
+        @foreach (var order in Model)
+        {
+            <div class="card mb-4 shadow-sm border-0 rounded-4 overflow-hidden">
+                @* Header đơn hàng *@
+                <div class="card-header bg-white border-bottom py-3">
+                    <div class="row align-items-center">
+                        <div class="col-6">
+                            <span class="text-uppercase small fw-bold text-muted">Mã đơn hàng</span>
+                            <h5 class="mb-0 fw-bold">#@order.OrderID</h5>
+                        </div>
+                        <div class="col-6 text-end">
+                            @{
+                                var badgeClass = order.Status switch
+                                {
+                                    OrderStatusEnum.Completed => "bg-success",
+                                    OrderStatusEnum.Cancelled => "bg-danger",
+                                    OrderStatusEnum.Shipping => "bg-info text-white",
+                                    _ => "bg-warning text-dark"
+                                };
+                            }
+                            <span class="badge @badgeClass px-3 py-2 rounded-pill">
+                                @order.Status.GetDescription()
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                @* Thân đơn hàng *@
+                <div class="card-body">
+                    <div class="text-muted small mb-3">
+                        <i class="fa fa-clock me-1"></i> Ngày đặt: @order.OrderTime.ToString("dd/MM/yyyy HH:mm")
+                    </div>
+
+                    <div class="table-responsive">
+                        <table class="table table-borderless align-middle">
+                            <tbody>
+                                @foreach (var item in order.LstOrderDetails)
+                                {
+                                    <tr class="border-bottom-dashed">
+                                        <td style="width: 70px;">
+                                            <div class="bg-light rounded p-2 text-center">
+                                                <i class="fa fa-cube text-secondary"></i>
+                                            </div>
+                                        </td>
+                                        <td>
+                                            <div class="fw-bold text-dark">@item.ProductName</div>
+                                            <div class="small text-muted">Số lượng: @item.Quantity</div>
+                                        </td>
+                                        <td class="text-end fw-bold text-dark">
+                                            @item.TotalPrice.ToString("N0") đ
+                                        </td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                @* Footer đơn hàng *@
+                <div class="card-footer bg-light border-0 py-3">
+                    <div class="row align-items-center">
+                        <div class="col-md-7">
+                            <div class="small text-muted text-truncate">
+                                <i class="fa fa-map-marker-alt me-1"></i> <strong>Giao tới:</strong> @order.DeliveryAddress
+                            </div>
+                        </div>
+                        <div class="col-md-5 text-end">
+                            <span class="text-muted me-2">Tổng thanh toán:</span>
+                            <span class="fw-bold fs-4 text-danger">@order.LstOrderDetails.Sum(x => x.TotalPrice).ToString("N0") đ</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+
+        @* Phân trang (Pagination) *@
+        @if (ViewBag.TotalPages > 1)
+        {
+            <nav class="mt-5">
+                <ul class="pagination justify-content-center">
+                    @for (int i = 1; i <= ViewBag.TotalPages; i++)
+                    {
+                        <li class="page-item @(i == ViewBag.CurrentPage ? "active" : "")">
+                            <a class="page-link shadow-sm mx-1 rounded-circle text-center @(i == ViewBag.CurrentPage ? "" : "text-primary")"
+                               style="width: 40px; height: 40px;"
+                               href="~/Cart/History?page=@i">@i</a>
+                        </li>
+                    }
+                </ul>
+            </nav>
+        }
+    }
+    else
+    {
+        <div class="text-center py-5 bg-white shadow-sm rounded-4">
+            <img src="https://cdn-icons-png.flaticon.com/512/2038/2038854.png" width="120" class="mb-4 opacity-50">
+            <h4 class="text-muted">Bạn chưa có đơn hàng nào</h4>
+            <a href="~/Product" class="btn btn-primary px-5 rounded-pill mt-3 shadow">Mua sắm ngay</a>
+        </div>
+    }
+</div>
+
+<style>
+    .border-bottom-dashed {
+        border-bottom: 1px dashed #dee2e6;
+    }
+
+        .border-bottom-dashed:last-child {
+            border-bottom: none;
+        }
+
+    .page-link {
+        border: none;
+        line-height: 24px;
+    }
+
+    .page-item.active .page-link {
+        background-color: #0d6efd;
+        color: white !important;
+    }
+
+    .card {
+        transition: transform 0.2s;
+    }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+</style>

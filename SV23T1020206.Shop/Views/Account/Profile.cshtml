@@ -1,0 +1,83 @@
+﻿@model SV23T1020206.Models.Partner.Customer
+@using SV23T1020206.Models.DataDictionary
+@{
+    ViewData["Title"] = "Hồ sơ cá nhân";
+    var userData = User.GetUserData();
+    var provinces = ViewBag.ProvinceList as List<Province> ?? new List<Province>();
+}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card shadow-sm border-0">
+                <div class="card-header bg-white py-3 border-bottom">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <h4 class="mb-0 fw-bold text-primary">
+                            <i class="fa fa-user-circle me-2"></i>Hồ sơ cá nhân
+                        </h4>
+                        <a href="~/Account/ChangePassword" class="btn btn-outline-danger btn-sm rounded-pill">
+                            <i class="fa fa-key me-1"></i> Đổi mật khẩu
+                        </a>
+                    </div>
+                </div>
+
+                <div class="card-body p-4">
+                    <form action="~/Account/UpdateProfile" method="post">
+                        @Html.AntiForgeryToken()
+
+                        <div class="row g-4">
+                            <div class="col-12 text-center mb-3">
+                                <img src="@(string.IsNullOrEmpty(userData.Photo) ? "/images/user-default.png" : userData.Photo)"
+                                     class="rounded-circle border p-1 shadow-sm" width="100" height="100" style="object-fit:cover;">
+                                <p class="mt-2 fw-bold text-muted">@userData.UserName</p>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label class="form-label small fw-bold">Họ và tên</label>
+                                <div class="input-group">
+                                    <span class="input-group-text bg-light"><i class="fa fa-user text-muted"></i></span>
+                                    <input type="text" name="displayName" class="form-control" value="@Model.CustomerName" required />
+                                </div>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label class="form-label small fw-bold">Số điện thoại</label>
+                                <div class="input-group">
+                                    <span class="input-group-text bg-light"><i class="fa fa-phone text-muted"></i></span>
+                                    <input type="tel" name="phone" class="form-control" value="@Model.Phone" required />
+                                </div>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label class="form-label small fw-bold">Tỉnh / Thành phố</label>
+                                <select name="province" class="form-select" required>
+                                    <option value="">-- Chọn Tỉnh/Thành --</option>
+                                    @foreach (var item in provinces)
+                                    {
+                                        <option value="@item.ProvinceName" selected="@(item.ProvinceName == Model.Province)">
+                                            @item.ProvinceName
+                                        </option>
+                                    }
+                                </select>
+                            </div>
+
+                            <div class="col-md-12">
+                                <label class="form-label small fw-bold">Địa chỉ chi tiết</label>
+                                <div class="input-group">
+                                    <span class="input-group-text bg-light"><i class="fa fa-map-marker-alt text-muted"></i></span>
+                                    <input type="text" name="address" class="form-control" value="@Model.Address" required />
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mt-4 pt-3 border-top text-end">
+                            <button type="submit" class="btn btn-success px-5 rounded-pill fw-bold shadow-sm">
+                                <i class="fa fa-save me-2"></i> LƯU THAY ĐỔI
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

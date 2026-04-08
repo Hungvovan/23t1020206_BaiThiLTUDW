@@ -1,0 +1,100 @@
+﻿@model SV23T1020206.Models.Catalog.ProductSearchInput
+@{
+    ViewData["Title"] = "Danh sách sản phẩm";
+    Layout = "_Layout";
+}
+
+<style>
+    html, body {
+        max-width: 100%;
+        overflow-x: hidden;
+    }
+    /* Đảm bảo các hàng không văng ra ngoài lề */
+    .row {
+        margin-left: 0 !important;
+        margin-right: 0 !important;
+    }
+
+    .product-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 20px rgba(0,0,0,0.1) !important;
+        transition: all 0.3s ease;
+    }
+</style>
+
+<div class="container-fluid py-4">
+    <div class="card shadow-sm mb-4 border-0 bg-light">
+        <div class="card-body">
+            @* Form tìm kiếm vẫn dùng Ajax để lọc danh sách cho mượt *@
+            <form id="formSearch" action="~/Product/Search" method="get" data-container="#searchResult" class="row g-3 align-items-end">
+                <div class="col-md-3">
+                    <label class="fw-bold small">Tìm kiếm</label>
+                    <input type="text" name="SearchValue" class="form-control" placeholder="Tên sản phẩm..." value="@Model.SearchValue">
+                </div>
+                <div class="col-md-2">
+                    <label class="fw-bold small">Loại hàng</label>
+                    <select name="CategoryID" class="form-select">
+                        <option value="0">-- Tất cả --</option>
+                        @foreach (var item in ViewBag.Categories)
+                        {
+                            <option value="@item.Value" selected="@(item.Value == Model.CategoryID.ToString())">@item.Text</option>
+                        }
+                    </select>
+                </div>
+                <div class="col-md-3">
+                    <label class="fw-bold small">Khoảng giá</label>
+                    <div class="input-group">
+                        <input type="number" name="MinPrice" class="form-control" placeholder="Từ" value="@Model.MinPrice">
+                        <input type="number" name="MaxPrice" class="form-control" placeholder="Đến" value="@Model.MaxPrice">
+                    </div>
+                </div>
+                <div class="col-md-2">
+                    <label class="fw-bold small">Sắp xếp</label>
+                    <select name="Sort" class="form-select">
+                        <option value="0">Mặc định</option>
+                        <option value="1">Giá tăng</option>
+                        <option value="2">Giá giảm</option>
+                    </select>
+                </div>
+                <div class="col-md-2">
+                    <button type="submit" class="btn btn-primary w-100">
+                        <i class="fa fa-search"></i> Tìm kiếm
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    @* Nơi hiển thị kết quả trả về từ Product/Search *@
+    <div id="searchResult" class="w-100">
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        // Hàm thực hiện tìm kiếm danh sách sản phẩm bằng Ajax (Vẫn giữ để lọc hàng nhanh)
+        function doSearch(page) {
+            var searchCondition = $("#formSearch").serializeArray();
+            searchCondition.push({ name: "Page", value: page });
+
+            $.ajax({
+                url: $("#formSearch").prop("action"),
+                type: $("#formSearch").prop("method"),
+                data: searchCondition,
+                success: function (data) {
+                    $("#searchResult").html(data);
+                }
+            });
+        }
+
+        $(document).ready(function () {
+            $("#formSearch").submit(function (e) {
+                e.preventDefault();
+                doSearch(1);
+            });
+
+            doSearch(@Model.Page);
+        });
+
+    </script>
+}

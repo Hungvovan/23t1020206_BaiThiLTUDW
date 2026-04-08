@@ -1,0 +1,89 @@
+﻿@model SV23T1020206.Models.Catalog.Product
+@{
+    ViewData["Title"] = Model.ProductName;
+}
+
+<div class="container mt-5">
+    <nav aria-label="breadcrumb">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a asp-controller="Home" asp-action="Index">Trang chủ</a></li>
+            <li class="breadcrumb-item"><a asp-controller="Product" asp-action="Index">Sản phẩm</a></li>
+            <li class="breadcrumb-item active">@Model.ProductName</li>
+        </ol>
+    </nav>
+
+    <div class="card shadow-sm border-0 p-4">
+        <div class="row g-5">
+            <div class="col-md-5">
+                <div class="border rounded p-3 text-center bg-light">
+                    <img src="~/images/products/@(string.IsNullOrEmpty(Model.Photo) ? "no-image.png" : Model.Photo)"
+                         class="img-fluid rounded" style="max-height: 400px; object-fit: contain;" alt="@Model.ProductName">
+                </div>
+            </div>
+
+            <div class="col-md-7">
+                <h1 class="fw-bold text-dark">@Model.ProductName</h1>
+                <p class="text-muted small">Mã SP: #@Model.ProductID | Danh mục: @ViewBag.CategoryName</p>
+
+                <hr>
+
+                <div class="mb-4">
+                    <span class="h3 text-danger fw-bold" id="unitPrice" data-price="@Model.Price">
+                        @Model.Price.ToString("N0") đ
+                    </span>
+                    <span class="text-muted ms-2">/ @Model.Unit</span>
+                </div>
+
+                <p class="text-secondary">@Model.ProductDescription</p>
+
+                <div class="bg-light p-4 rounded-3 my-4">
+                    <div class="row align-items-center">
+                        <div class="col-sm-5">
+                            <label class="form-label fw-bold">Số lượng mua:</label>
+                            <div class="input-group" style="width: 140px;">
+                                <button class="btn btn-outline-secondary" type="button" onclick="changeQty(-1)">-</button>
+                                <input type="number" id="quantity" class="form-control text-center fw-bold" value="1" min="1">
+                                <button class="btn btn-outline-secondary" type="button" onclick="changeQty(1)">+</button>
+                            </div>
+                        </div>
+
+                        <div class="col-sm-7 mt-3 mt-sm-0 text-sm-end">
+                            <label class="form-label text-muted">Tổng tiền tạm tính:</label>
+                            <div class="h3 text-primary fw-bold" id="totalPrice">
+                                @Model.Price.ToString("N0") đ
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="d-grid gap-3 d-md-flex">
+                    <button class="btn btn-lg btn-primary px-5 py-3 rounded-pill shadow-sm" onclick="addToCart(@Model.ProductID)">
+                        <i class="fa fa-cart-plus me-2"></i>Thêm vào giỏ hàng
+                    </button>
+                    <a asp-action="Index" class="btn btn-lg btn-outline-secondary px-4 py-3 rounded-pill">
+                        Quay lại
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+               function addToCart(id) {
+            // Lấy số lượng từ ô input
+            let qty = $("#quantity").val();
+
+            // Kiểm tra nếu số lượng không hợp lệ
+            if (qty < 1 || isNaN(qty)) {
+                alert("Vui lòng nhập số lượng hợp lệ (tối thiểu là 1).");
+                return;
+            }
+
+            // Chuyển hướng trình duyệt sang Action AddToCart của CartController
+            // Nó sẽ mang theo tham số id sản phẩm và số lượng người dùng đã chọn
+            window.location.href = `/Cart/AddToCart?id=${id}&quantity=${qty}`;
+        }
+    </script>
+}

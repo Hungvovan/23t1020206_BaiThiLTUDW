@@ -1,0 +1,80 @@
+﻿@using SV23T1020206.Models.DataDictionary
+@{
+    ViewData["Title"] = "Đăng ký tài khoản";
+    // Nhận danh sách tỉnh thành từ Controller 
+    var provinces = ViewBag.ProvinceList as List<Province> ?? new List<Province>();
+}
+
+<div class="row justify-content-center mt-5">
+    <div class="col-md-6">
+        <div class="card shadow border-0 rounded-3">
+            <div class="card-header bg-primary text-white text-center py-3">
+                <h4 class="mb-0 text-uppercase">Đăng ký thành viên</h4>
+            </div>
+            <div class="card-body p-4">
+                <form action="~/Account/Register" method="post">
+                    @Html.AntiForgeryToken()
+
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label small fw-bold text-secondary">Họ và tên</label>
+                            <input type="text" name="displayName" class="form-control shadow-sm" placeholder="VD: Nguyễn Văn A" required />
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label small fw-bold text-secondary">Số điện thoại</label>
+                            <input type="tel" name="phone" class="form-control shadow-sm" placeholder="09xxxxxxx" required />
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label small fw-bold text-secondary">Email (Tên đăng nhập)</label>
+                        <input type="email" name="userName" class="form-control shadow-sm" placeholder="email@example.com" required />
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label small fw-bold text-secondary">Tỉnh/Thành phố</label>
+                            <select name="province" class="form-select shadow-sm" required>
+                                <option value="">-- Chọn Tỉnh/Thành --</option>
+                                @foreach (var item in provinces)
+                                {
+                                    <option value="@item.ProvinceName">@item.ProvinceName</option>
+                                }
+                            </select>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label small fw-bold text-secondary">Địa chỉ chi tiết</label>
+                            <input type="text" name="address" class="form-control shadow-sm" placeholder="Số nhà, tên đường..." required />
+                        </div>
+                    </div>
+
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <label class="form-label small fw-bold text-secondary">Mật khẩu</label>
+                            <input type="password" name="password" class="form-control shadow-sm" required />
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label small fw-bold text-secondary">Xác nhận mật khẩu</label>
+                            <input type="password" name="confirmPassword" class="form-control shadow-sm" required />
+                        </div>
+                    </div>
+
+                    @if (!ViewData.ModelState.IsValid)
+                    {
+                        <div class="alert alert-danger py-2 mb-3 small">
+                            @Html.ValidationMessage("Error")
+                        </div>
+                    }
+
+                    <button type="submit" class="btn btn-primary w-100 py-2 fw-bold shadow mt-2 rounded-pill">
+                        XÁC NHẬN ĐĂNG KÝ
+                    </button>
+
+                    <div class="text-center mt-3 small">
+                        Đã có tài khoản? <a asp-action="Login" class="text-decoration-none">Đăng nhập ngay</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

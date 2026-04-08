@@ -1,0 +1,51 @@
+﻿@{
+    Layout = "_Layout"; // Hoặc để null nếu muốn trang trắng hoàn toàn
+    ViewData["Title"] = "Đăng nhập";
+}
+
+<div class="row justify-content-center align-items-center" style="min-height: 70vh;">
+    <div class="col-md-4">
+        <div class="card shadow border-0 rounded-4">
+            <div class="card-body p-5">
+                <h2 class="fw-bold mb-4 text-center">Đăng nhập</h2>
+
+                <form action="~/Account/Login" method="post">
+                    @Html.AntiForgeryToken()
+
+                    <div class="mb-3">
+                        <label class="form-label">Tên đăng nhập</label>
+                        <div class="input-group">
+                            <span class="input-group-text bg-light border-end-0"><i class="fa fa-user"></i></span>
+                            <input type="text" name="userName" class="form-control border-start-0 bg-light"
+                                   value="@ViewBag.UserName" placeholder="Email hoặc Username" required />
+                        </div>
+                    </div>
+
+                    <div class="mb-4">
+                        <label class="form-label">Mật khẩu</label>
+                        <div class="input-group">
+                            <span class="input-group-text bg-light border-end-0"><i class="fa fa-lock"></i></span>
+                            <input type="password" name="password" class="form-control border-start-0 bg-light"
+                                   placeholder="••••••••" required />
+                        </div>
+                    </div>
+
+                    @if (!ViewData.ModelState.IsValid)
+                    {
+                        <div class="alert alert-danger py-2 small">
+                            @Html.ValidationMessage("Error")
+                        </div>
+                    }
+
+                    <button type="submit" class="btn btn-primary w-100 py-2 mb-3 rounded-pill fw-bold">
+                        ĐĂNG NHẬP
+                    </button>
+
+                    <div class="text-center small">
+                        Bạn chưa có tài khoản? <a asp-action="Register" class="text-decoration-none">Đăng ký ngay</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

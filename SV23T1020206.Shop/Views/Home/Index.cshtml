@@ -1,0 +1,103 @@
+﻿@model SV23T1020206.Models.Common.PagedResult<SV23T1020206.Models.Catalog.Product>
+@{
+    ViewData["Title"] = "Trang chủ - Messi SHOP";
+    var productSales = ViewBag.ProductSales as IEnumerable<SV23T1020206.Models.Catalog.Product>;
+}
+
+<div class="p-5 mb-4 bg-primary rounded-4 text-white shadow" style="background: linear-gradient(45deg, #0d6efd, #00d2ff);">
+    <div class="container-fluid py-5">
+        <h1 class="display-5 fw-bold text-uppercase">Messi Shop - Sân chơi công nghệ</h1>
+        <p class="col-md-8 fs-4">Khám phá bộ sưu tập sản phẩm mới nhất với mức giá ưu đãi cực sốc. Chỉ dành riêng cho thành viên của chúng tôi.</p>
+        <a href="~/Product" class="btn btn-light btn-lg rounded-pill px-5 fw-bold text-primary shadow-sm">Mua sắm ngay</a>
+    </div>
+</div>
+
+<div class="container">
+    <div class="d-flex justify-content-between align-items-center mb-4 mt-5">
+        <h3 class="fw-bold"><i class="fa fa-fire text-danger me-2"></i>Sản phẩm giá tốt nhất</h3>
+        <hr class="flex-grow-1 mx-3 d-none d-md-block">
+    </div>
+
+    <div class="row row-cols-1 row-cols-md-4 g-4 mb-5">
+        @if (productSales != null)
+        {
+            @foreach (var p in productSales.Take(4))
+            {
+                <div class="col">
+                    <div class="card h-100 border-0 shadow-sm product-card">
+                        <div class="position-relative">
+                            <img src="~/images/products/@(string.IsNullOrEmpty(p.Photo) ? "no-image.png" : p.Photo)"
+                                 class="card-img-top p-3" alt="@p.ProductName" style="height: 200px; object-fit: contain;">
+                            <span class="position-absolute top-0 start-0 bg-danger text-white px-2 py-1 m-2 rounded-2 small fw-bold">SALE</span>
+                        </div>
+                        <div class="card-body text-center">
+                            <h6 class="card-title fw-bold text-truncate">@p.ProductName</h6>
+                            <p class="text-danger fw-bold mb-3">@p.Price.ToString("N0") đ</p>
+                            <a href="~/Product/Detail/@p.ProductID" class="btn btn-outline-primary w-100 rounded-pill btn-sm fw-bold">Xem chi tiết</a>
+                        </div>
+                    </div>
+                </div>
+            }
+        }
+    </div>
+
+    <div class="d-flex justify-content-between align-items-center mb-4 mt-5">
+        <h3 class="fw-bold"><i class="fa fa-magic text-primary me-2"></i>Gợi ý dành riêng cho bạn</h3>
+        <p class="text-muted mb-0 small">(Sản phẩm bạn chưa mua hoặc chưa có trong giỏ)</p>
+    </div>
+
+    <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-lg-4 g-4">
+        @if (Model.DataItems != null && Model.DataItems.Any())
+        {
+            @foreach (var p in Model.DataItems)
+            {
+                <div class="col">
+                    <div class="card h-100 border-0 shadow-sm product-card transition-all">
+                        <img src="~/images/products/@(string.IsNullOrEmpty(p.Photo) ? "no-image.png" : p.Photo)"
+                             class="card-img p-3" alt="@p.ProductName" style="height: 180px; object-fit: contain;">
+                        <div class="card-body">
+                            <h6 class="card-title fw-bold text-dark text-truncate">@p.ProductName</h6>
+                            <div class="d-flex justify-content-between align-items-center mt-3">
+                                <span class="text-primary fw-bold">@p.Price.ToString("N0") đ</span>
+                                <form action="~/Cart/AddToCart" method="post">
+                                    <input type="hidden" name="id" value="@p.ProductID" />
+                                    <input type="hidden" name="quantity" value="1" />
+                                    <button type="submit" class="btn btn-sm btn-primary rounded-circle shadow">
+                                        <i class="fa fa-plus"></i>
+                                    </button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+        }
+        else
+        {
+            <div class="col-12 text-center py-5">
+                <p class="text-muted italic">Hiện tại không có gợi ý mới cho bạn.</p>
+            </div>
+        }
+    </div>
+</div>
+
+<style>
+    .product-card {
+        transition: all 0.3s cubic-bezier(.25,.8,.25,1);
+        border-radius: 15px;
+    }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 14px 28px rgba(0,0,0,0.1), 0 10px 10px rgba(0,0,0,0.05) !important;
+        }
+
+    .btn-primary.rounded-circle {
+        width: 32px;
+        height: 32px;
+        padding: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+</style>

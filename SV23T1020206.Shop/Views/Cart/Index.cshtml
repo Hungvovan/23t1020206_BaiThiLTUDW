@@ -1,0 +1,158 @@
+﻿@model IEnumerable<SV23T1020206.Models.Sales.OrderDetailViewInfo>
+@{
+    ViewData["Title"] = "Giỏ hàng của bạn";
+    Layout = "_Layout";
+    decimal total = 0;
+}
+
+<div class="container py-5">
+    <nav aria-label="breadcrumb" class="mb-4">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="~/Home" class="text-decoration-none">Trang chủ</a></li>
+            <li class="breadcrumb-item active" aria-current="page">Giỏ hàng</li>
+        </ol>
+    </nav>
+
+    <div class="row">
+        <div class="col-12">
+            <div class="card shadow-sm border-0 rounded-4 overflow-hidden">
+                <div class="card-header bg-primary py-3 d-flex align-items-center justify-content-between">
+                    <h5 class="mb-0 text-white fw-bold">
+                        <i class="fa fa-shopping-cart me-2"></i>GIỎ HÀNG CỦA BẠN
+                        </a>
+                        @if (Model != null && Model.Any())
+                        {
+                            <span class="badge bg-white text-primary rounded-pill">@Model.Count() sản phẩm</span>
+                        }
+                </div>
+
+                <div class="card-body p-0">
+                    @if (Model != null && Model.Any())
+                    {
+                        <div class="table-responsive">
+                            <table class="table table-hover align-middle mb-0">
+                                <thead class="bg-light">
+                                    <tr>
+                                        <th class="ps-4 py-3 border-0">Sản phẩm</th>
+                                        <th class="py-3 border-0 text-center" style="width: 180px">Số lượng</th>
+                                        <th class="py-3 border-0 text-end">Đơn giá</th>
+                                        <th class="py-3 border-0 text-end">Thành tiền</th>
+                                        <th class="py-3 border-0 text-center" style="width: 100px">Thao tác</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @foreach (var item in Model)
+                                    {
+                                        var subTotal = item.Quantity * item.SalePrice;
+                                        total += subTotal;
+                                        <tr>
+                                            <td class="ps-4 py-4">
+                                                <div class="d-flex align-items-center">
+                                                    <div class="rounded-3 border p-1 bg-white shadow-sm me-3" style="width: 70px; height: 70px;">
+                                                        <img src="~/images/products/@(string.IsNullOrEmpty(item.Photo) ? "no-image.png" : item.Photo)"
+                                                             class="img-fluid h-100 w-100" style="object-fit: contain;">
+                                                    </div>
+                                                    <div>
+                                                        <div class="fw-bold text-dark fs-6">@item.ProductName</div>
+                                                        <small class="text-muted"><i class="fa fa-tag me-1 small"></i>Đơn vị: @item.Unit</small>
+                                                    </div>
+                                                </div>
+                                            </td>
+                                            <td>
+                                                <form action="~/Cart/UpdateQuantity" method="post" class="px-3">
+                                                    <input type="hidden" name="productID" value="@item.ProductID" />
+                                                    <div class="input-group input-group-sm shadow-sm rounded-pill overflow-hidden border">
+                                                        <input type="number" name="quantity" value="@item.Quantity"
+                                                               class="form-control border-0 text-center fw-bold"
+                                                               min="1" onchange="this.form.submit()" style="background: transparent;">
+                                                    </div>
+                                                </form>
+                                            </td>
+                                            <td class="text-end text-muted">@item.SalePrice.ToString("N0") đ</td>
+                                            <td class="text-end fw-bold text-primary fs-6">@subTotal.ToString("N0") đ</td>
+                                            <td class="text-center">
+                                                <a href="~/Cart/RemoveFromCart/@item.ProductID"
+                                                   class="btn btn-sm btn-light text-danger rounded-circle shadow-sm p-2"
+                                                   onclick="return confirm('Xóa sản phẩm này khỏi giỏ hàng?')"
+                                                   style="width: 35px; height: 35px;">
+                                                    <i class="fa fa-trash"></i>
+                                                </a>
+                                            </td>
+                                        </tr>
+                                    }
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <div class="p-4 bg-light border-top">
+                            <div class="row align-items-center">
+                                <div class="col-md-6 mb-3 mb-md-0">
+                                    <a href="~/Product/Index" class="btn btn-outline-primary rounded-pill px-4 transition-all">
+                                        <i class="fa fa-arrow-left me-2"></i>Tiếp tục mua sắm
+                                    </a>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="d-flex justify-content-end align-items-center mb-3">
+                                        <span class="text-muted me-3 fs-5">Tổng số tiền thanh toán:</span>
+                                        <span class="text-danger fw-bold fs-3">@total.ToString("N0") đ</span>
+                                    </div>
+                                    <div class="d-flex justify-content-end gap-2">
+                                        <a href="~/Cart/ClearCart" class="btn btn-outline-danger rounded-pill px-4"
+                                           onclick="return confirm('Bạn có chắc muốn làm trống giỏ hàng?')">
+                                            <i class="fa fa-eraser me-2"></i>Xóa sạch giỏ
+                                        </a>
+                                        <a href="~/Cart/Checkout" class="btn btn-success rounded-pill px-5 py-2 fw-bold shadow-sm"
+                                           onclick="return confirm('Xác nhận tiến hành thanh toán?')">
+                                            THANH TOÁN <i class="fa fa-chevron-right ms-2"></i>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    }
+                    else
+                    {
+                        <div class="text-center py-5">
+                            <div class="mb-4">
+                                <div class="bg-light rounded-circle d-inline-flex align-items-center justify-content-center shadow-sm" style="width: 120px; height: 120px;">
+                                    <i class="fa fa-shopping-basket fa-4x text-muted opacity-50"></i>
+                                </div>
+                            </div>
+                            <h3 class="fw-bold text-secondary">Giỏ hàng của bạn đang trống</h3>
+                            <p class="text-muted mb-4">Có vẻ như bạn chưa chọn được món đồ ưng ý nào.</p>
+                            <a href="~/Product/Index" class="btn btn-primary btn-lg rounded-pill px-5 shadow">
+                                <i class="fa fa-shopping-bag me-2"></i>MUA SẮM NGAY
+                            </a>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .transition-all {
+        transition: all 0.3s ease;
+    }
+
+    .table-hover tbody tr:hover {
+        background-color: rgba(13, 110, 253, 0.03);
+    }
+
+    .btn-outline-primary:hover {
+        transform: translateX(-5px);
+    }
+
+    .btn-success:hover {
+        transform: scale(1.02);
+        box-shadow: 0 5px 15px rgba(25, 135, 84, 0.3) !important;
+    }
+
+    /* Tùy chỉnh input số lượng */
+    input[type=number]::-webkit-inner-spin-button,
+    input[type=number]::-webkit-outer-spin-button {
+        opacity: 1;
+        cursor: pointer;
+    }
+</style>

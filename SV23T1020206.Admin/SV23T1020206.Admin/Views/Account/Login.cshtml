@@ -1,0 +1,124 @@
+﻿@{
+    ViewBag.Title = "Đăng nhập";
+    Layout = null;
+}
+<!doctype html>
+<html lang="en">
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <title>LiteCommerce - Messi Shop</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="~/lib/overlay-scrollbars/overlayscrollbars.min.css">
+    <link rel="stylesheet" href="~/lib/bootstrap/bootstrap-icons.min.css" />
+    <link rel="stylesheet" href="~/lib/adminlte/css/adminlte.css" />
+    <link rel="stylesheet" href="~/css/site.css" />
+    <style>
+        /* Tạo hiệu ứng nền gradient hiện đại */
+        body.login-page {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%) !important;
+            height: 100vh;
+        }
+        /* Làm nổi bật khung đăng nhập */
+        .login-box {
+            width: 400px;
+        }
+
+        .card {
+            border: none;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+
+        .login-logo b {
+            color: #ffffff;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .btn-primary {
+            background-color: #667eea;
+            border: none;
+            transition: all 0.3s;
+        }
+
+            .btn-primary:hover {
+                background-color: #5a67d8;
+                transform: translateY(-1px);
+            }
+
+        .input-group-text {
+            background-color: transparent;
+            border-left: none;
+            color: #667eea;
+        }
+
+        .form-control {
+            border-right: none;
+        }
+
+            .form-control:focus {
+                border-color: #667eea;
+                box-shadow: none;
+            }
+
+                .form-control:focus + .input-group-text {
+                    border-color: #667eea;
+                }
+    </style>
+</head>
+
+<body class="login-page">
+    <div class="login-box">
+        <div class="login-logo mb-4">
+            <a href="#" class="text-decoration-none"><b>MESSI</b> SHOP</a>
+        </div>
+
+        <div class="card p-3">
+            <div class="card-body login-card-body">
+                <h4 class="text-center fw-bold mb-4" style="color: #4a5568;">Đăng Nhập Hệ Thống</h4>
+
+                <form method="post" action="~/Account/Login">
+                    <div asp-validation-summary="All" class="text-danger small mb-3"></div>
+
+                    <div class="mb-3">
+                        <label class="form-label small fw-bold">Email</label>
+                        <div class="input-group">
+                            <input type="email" name="userName" class="form-control" placeholder="Nhập email của bạn..." autofocus required />
+                            <div class="input-group-text">
+                                <span class="bi bi-envelope"></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mb-4">
+                        <label class="form-label small fw-bold">Mật khẩu</label>
+                        <div class="input-group">
+                            <input type="password" name="password" class="form-control" placeholder="Nhập mật khẩu..." required />
+                            <div class="input-group-text">
+                                <span class="bi bi-lock-fill"></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-12">
+                            <div class="d-grid gap-2">
+                                <button type="submit" class="btn btn-primary py-2 fw-bold">
+                                    <i class="bi bi-box-arrow-in-right me-2"></i> Đăng nhập
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+
+                <div class="mt-4 text-center">
+                    <p class="mb-0">
+                        <a href="#" class="text-muted small text-decoration-none">Bạn quên mật khẩu?</a>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="~/lib/bootstrap/bootstrap.bundle.min.js"></script>
+</body>
+</html>

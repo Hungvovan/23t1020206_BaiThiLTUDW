@@ -1,0 +1,123 @@
+﻿@model IEnumerable<SV23T1020206.Models.Sales.OrderDetailViewInfo>
+@{
+    ViewData["Title"] = "Xác nhận đơn hàng";
+    decimal total = Model.Sum(x => x.Quantity * x.SalePrice);
+}
+
+<div class="container mt-5 mb-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-10">
+            <h2 class="mb-4 fw-bold text-uppercase"><i class="fa fa-shopping-cart me-2"></i>Xác nhận thanh toán</h2>
+
+            <form action="~/Cart/Checkout" method="post">
+                <div class="row">
+                    <div class="col-md-7">
+                        <div class="card shadow-sm border-0 mb-4 rounded-3">
+                            <div class="card-header bg-dark text-white fw-bold py-3">
+                                <i class="fa fa-map-marker-alt me-2"></i>Thông tin nhận hàng
+                            </div>
+                            <div class="card-body bg-light">
+                                <p class="mb-1"><strong>Người nhận:</strong> @User.GetUserData()?.DisplayName</p>
+                                <p class="mb-0 text-muted small"><i class="fa fa-info-circle me-1"></i>Đơn hàng sẽ được giao đến địa chỉ bạn đã đăng ký trong hồ sơ khách hàng.</p>
+                            </div>
+                        </div>
+
+                        <div class="card shadow-sm border-0 rounded-3">
+                            <div class="card-header bg-white fw-bold py-3">Sản phẩm trong giỏ</div>
+                            <div class="card-body p-0">
+                                <table class="table table-hover mb-0">
+                                    <thead class="table-light">
+                                        <tr>
+                                            <th class="ps-3">Sản phẩm</th>
+                                            <th class="text-center">Số lượng</th>
+                                            <th class="text-end pe-3">Thành tiền</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        @foreach (var item in Model)
+                                        {
+                                            <tr>
+                                                <td class="ps-3 py-3">
+                                                    <div class="fw-bold text-primary">@item.ProductName</div>
+                                                    <small class="text-muted">Đơn giá: @item.SalePrice.ToString("N0") đ</small>
+                                                </td>
+                                                <td class="text-center align-middle">@item.Quantity</td>
+                                                <td class="text-end pe-3 align-middle fw-bold">@((item.Quantity * item.SalePrice).ToString("N0")) đ</td>
+                                            </tr>
+                                        }
+                                    </tbody>
+                                </table>
+                            </div>
+                            <div class="card-footer bg-white py-3">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <span class="fs-5 fw-bold">Tổng thanh toán:</span>
+                                    <span class="fs-4 fw-bold text-danger">@total.ToString("N0") đ</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-5">
+                        <div class="card shadow-sm border-0 rounded-3 sticky-top" style="top: 20px;">
+                            <div class="card-header bg-white fw-bold py-3">Phương thức thanh toán</div>
+                            <div class="card-body">
+                                <div class="payment-options">
+                                    <div class="form-check custom-option mb-3">
+                                        <input class="form-check-input d-none" type="radio" name="paymentMethod" id="cod" value="COD" checked>
+                                        <label class="form-check-label w-100 p-3 border rounded-3 cursor-pointer" for="cod">
+                                            <div class="d-flex align-items-center">
+                                                <i class="fa fa-truck-moving fs-3 text-primary me-3"></i>
+                                                <div>
+                                                    <div class="fw-bold">Thanh toán khi nhận hàng (COD)</div>
+                                                    <small class="text-muted">Trả tiền mặt khi shipper giao tới</small>
+                                                </div>
+                                            </div>
+                                        </label>
+                                    </div>
+
+                                    <div class="form-check custom-option mb-4">
+                                        <input class="form-check-input d-none" type="radio" name="paymentMethod" id="transfer" value="TRANSFER">
+                                        <label class="form-check-label w-100 p-3 border rounded-3 cursor-pointer" for="transfer">
+                                            <div class="d-flex align-items-center">
+                                                <i class="fa fa-university fs-3 text-success me-3"></i>
+                                                <div>
+                                                    <div class="fw-bold">Chuyển khoản ngân hàng</div>
+                                                    <small class="text-muted">Thanh toán qua mã QR/Internet Banking</small>
+                                                </div>
+                                            </div>
+                                        </label>
+                                    </div>
+                                </div>
+
+                                <button type="submit" class="btn btn-danger btn-lg w-100 rounded-pill shadow-sm mb-3 py-3 fw-bold">
+                                    <i class="fa fa-lock me-2"></i>XÁC NHẬN ĐẶT HÀNG
+                                </button>
+
+                                <a href="~/Cart" class="btn btn-link w-100 text-decoration-none text-muted">
+                                    <i class="fa fa-arrow-left me-1"></i>Quay lại giỏ hàng
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<style>
+    .custom-option input:checked + label {
+        border-color: #dc3545 !important;
+        background-color: #fff5f5;
+        box-shadow: 0 0 0 1px #dc3545;
+    }
+
+    .cursor-pointer {
+        cursor: pointer;
+        transition: all 0.2s;
+    }
+
+        .cursor-pointer:hover {
+            background-color: #f8f9fa;
+        }
+</style>
